@@ -1,0 +1,100 @@
+
+;; Function main (main, funcdef_no=122, decl_uid=4384, cgraph_uid=123, symbol_order=122)
+
+void main ()
+{
+;;   basic block 2, loop depth 0
+;;    pred:       ENTRY
+  printf ("%d", 4);
+  return;
+;;    succ:       EXIT
+
+}
+
+
+
+Partition map 
+
+
+
+Coalescible Partition map 
+
+
+After Coalescing:
+
+Partition map 
+
+
+
+;; Generating RTL for gimple basic block 2
+
+;; printf ("%d", 4);
+
+(insn 6 5 7 (set (reg:DI 98)
+        (symbol_ref/f:DI ("*.LC0") [flags 0x2]  <var_decl 00000000022114c0 *.LC0>)) "datatypes2.c":4:1 -1
+     (nil))
+
+(insn 7 6 8 (set (reg:DI 1 dx)
+        (const_int 4 [0x4])) "datatypes2.c":4:1 -1
+     (nil))
+
+(insn 8 7 9 (set (reg:DI 2 cx)
+        (reg:DI 98)) "datatypes2.c":4:1 -1
+     (nil))
+
+(call_insn 9 8 0 (set (reg:SI 0 ax)
+        (call (mem:QI (symbol_ref:DI ("printf") [flags 0x43]  <function_decl 0000000001fe1400 printf>) [0 __builtin_printf S1 A8])
+            (const_int 32 [0x20]))) "datatypes2.c":4:1 -1
+     (nil)
+    (expr_list:DI (use (reg:DI 2 cx))
+        (expr_list:DI (use (reg:DI 1 dx))
+            (nil))))
+
+
+try_optimize_cfg iteration 1
+
+Merging block 3 into block 2...
+Merged blocks 2 and 3.
+Merged 2 and 3 without moving.
+Merging block 4 into block 2...
+Merged blocks 2 and 4.
+Merged 2 and 4 without moving.
+
+
+try_optimize_cfg iteration 2
+
+fix_loop_structure: fixing up loops for function
+
+
+;;
+;; Full RTL generated for this function:
+;;
+(note 1 0 4 NOTE_INSN_DELETED)
+;; basic block 2, loop depth 0, maybe hot
+;;  prev block 0, next block 1, flags: (NEW, REACHABLE, RTL)
+;;  pred:       ENTRY (FALLTHRU)
+(note 4 1 2 2 [bb 2] NOTE_INSN_BASIC_BLOCK)
+(note 2 4 3 2 NOTE_INSN_FUNCTION_BEG)
+(call_insn 3 2 6 2 (call (mem:QI (symbol_ref:DI ("__main") [flags 0x43]  <function_decl 0000000002219500 __main>) [0  S1 A8])
+        (const_int 32 [0x20])) "datatypes2.c":3:1 -1
+     (expr_list:REG_EH_REGION (const_int -2147483648 [0xffffffff80000000])
+        (nil))
+    (nil))
+(insn 6 3 7 2 (set (reg:DI 98)
+        (symbol_ref/f:DI ("*.LC0") [flags 0x2]  <var_decl 00000000022114c0 *.LC0>)) "datatypes2.c":4:1 -1
+     (nil))
+(insn 7 6 8 2 (set (reg:DI 1 dx)
+        (const_int 4 [0x4])) "datatypes2.c":4:1 -1
+     (nil))
+(insn 8 7 9 2 (set (reg:DI 2 cx)
+        (reg:DI 98)) "datatypes2.c":4:1 -1
+     (nil))
+(call_insn 9 8 0 2 (set (reg:SI 0 ax)
+        (call (mem:QI (symbol_ref:DI ("printf") [flags 0x43]  <function_decl 0000000001fe1400 printf>) [0 __builtin_printf S1 A8])
+            (const_int 32 [0x20]))) "datatypes2.c":4:1 -1
+     (nil)
+    (expr_list:DI (use (reg:DI 2 cx))
+        (expr_list:DI (use (reg:DI 1 dx))
+            (nil))))
+;;  succ:       EXIT [always]  (FALLTHRU) datatypes2.c:5:1
+
